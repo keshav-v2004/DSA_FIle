@@ -1,19 +1,23 @@
 class Solution {
     public int getCommon(int[] nums1, int[] nums2) {
-        
-        Set<Integer> set = new HashSet<>();
+        int n1 = nums1.length;
+        int n2 = nums2.length;
 
+        int i = 0;
+        int j = 0;
 
-        for(int i = 0 ; i < nums1.length ; i++){
-            set.add(nums1[i]);
-        }
-        int answer = -1;
-        for(int i = 0 ; i < nums2.length ; i++){
-            if(set.contains(nums2[i])){
-                answer = nums2[i];
-                break;
+        while(i < n1 && j < n2){
+
+            if(nums1[i] == nums2[j]){
+                return nums1[i];
+            }
+            else if(nums1[i] > nums2[j]){
+                j++;
+            }
+            else{
+                i++;
             }
         }
-        return answer;
+        return -1;
     }
 }
