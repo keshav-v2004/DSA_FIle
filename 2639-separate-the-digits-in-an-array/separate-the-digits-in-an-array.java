@@ -1,40 +1,38 @@
 class Solution {
     public int[] separateDigits(int[] nums) {
-        
-        ArrayList<Integer> answer = new ArrayList<>();
+        List<Integer> answer = new ArrayList<>();
 
         for(int elem : nums){
 
-            helper(elem , answer);
+            List<Integer> each = helper(elem);
+
+            for(int x : each){
+                answer.add(x);
+            }
         }
 
         int[] output = new int[answer.size()];
 
         for(int i = 0 ; i < answer.size() ; i++){
             output[i] = answer.get(i);
-
         }
+
         return output;
+
     }
 
-    public void helper(int num , ArrayList<Integer> arr){
+    public List<Integer> helper(int num){
 
-        ArrayList<Integer> temp = new ArrayList<>();
+        List<Integer> each = new ArrayList<>();
 
         while(num > 0){
-            int digit = num % 10 ;
+            int digit = num % 10;
+            each.add(digit);
 
-            temp.add(digit);
-
-            num = num / 10;
+            num /= 10;
         }
+        Collections.reverse(each);
 
-        Collections.reverse(temp);
-
-        for(int elem : temp){
-            arr.add(elem);
-        }
-
-
+        return each;
     }
 }
